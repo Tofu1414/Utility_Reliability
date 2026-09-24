@@ -1,0 +1,44 @@
+---
+title: "Initial Proposal and Annotated Bibliography"
+author: "[Your Name Here]"
+bibliography: grid.bib
+csl: american-political-science-association.csl
+
+papersize: letter
+
+margin-left: 1in
+margin-right: 1in
+margin-top: 1in
+margin-bottom: 1in
+cap-location: top
+
+format: 
+  pdf:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    linestretch: 2
+    
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+\raggedright
+
+\setlength{\parindent}{20pt}
+
+# Introduction
+
+Describe your project in 2-3 pages (double spaced).
+
+# Sources
+
+@bakareComprehensiveOverviewDemand2023
+
+# Data
+
+Describe your proposed data here.
+
+# References
