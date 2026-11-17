@@ -1,6 +1,6 @@
 ---
 title: "Initial Proposal and Annotated Bibliography"
-author: "[Your Name Here]"
+author: "[Aviv Bernstein Livne]"
 bibliography: grid.bib
 csl: american-political-science-association.csl
 
@@ -31,14 +31,65 @@ execute:
 
 # Introduction
 
-Describe your project in 2-3 pages (double spaced).
+Electrical infrastructure is built based on long-term load forecasts, as it is intended to meet both current and future needs without becoming overextended. However, electrical load growth has outpaced expectations due to industrial activity, building and transportation electrification, and artificial intelligence. Average annual load growth steadily decreased from a high of 8.8% in the 1950s and 1960s, when new appliances and air conditioning became popular, because of energy-efficiency efforts. For much of the past two decades, increased energy efficiency and LED lights kept annual load growth steady at about 0.5%. Since 2022, annual load growth has increased to about 3% [@factshe2025].
+
+Unfortunately, this is not merely a supply-and-demand issue that can be resolved by building generation infrastructure. Distribution and transmission capital infrastructure is built to accommodate finite capacity and cannot seamlessly pass increased generation to consumers. Aging grid hardware is ill-equipped to handle these loads, and maintaining grid reliability requires expensive capital upgrades or non-wire solutions [@factshe2025].
+
+Grid demand depends on several factors, including the time of day, season, extreme weather, and other localized factors. Weekday loads tend to “peak” in the afternoon as people return home from work and drop to a low at night and early in the morning [@muttaqeeTimeUsePricing2024; @kahn-lang2025]. A small number of peak loads are typically substantially higher than average peak loads and are often caused by extreme weather; these are called critical peak loads [@schittekatteElectricityRetailRate2024]. Grid infrastructure must be built not only to handle total annual volume but also to manage peak demands. This means some capacity goes unused, and grid upgrades may be mitigated if expected peak growth shifts to periods of grid underutilization [@muttaqeeTimeUsePricing2024].
+
+A standard residential utility tariff includes a monthly fee and a per kW volumetric charge (often broken down into separate energy, transmission, and distribution fees). Under this billing system, consumers have no incentive to use the grid efficiently or consume electricity when wholesale prices are lowest, as the price is “averaged out” [@kahn-lang2025]. In contrast, time-based utility tariffs are designed to provide economic incentives for consumers to avoid using electricity during on-peak or critical peak periods. A Time of Use (TOU) rate is the most widely used time-based rate and is less expensive than the standard rate during off-peak periods and significantly more expensive during predetermined peak hours, often late afternoon and early evening. TOUs are administratively simple and easy for consumers to understand, in contrast to other tariffs that more closely mirror wholesale electricity costs, such as real-time pricing [@time-of-2026]. Critical peak rates, including Critical Peak Pricing (CPP) or critical peak rebates, aim to provide additional incentive for consumers to utilize grid resources more efficiently during a finite number of “critical peak events” when a TOU may not provide a strong enough incentive on its own [@kahn-lang2025; @stelmachExploringHouseholdEnergy2020].
+
+Prior research has established the potential of TOUs and critical peak incentives to reduce peak loads; however, several gaps remain, including why some TOUs reduce peak loads more effectively than others [@kahn-lang2025]. Policymakers need this to create TOUs that maximize grid resilience while minimizing customer inconvenience. Additionally, little research directly analyzes the effect of TOUs and critical peak incentives on grid reliability rather than peak load volume. Many existing studies also do not account for whether a utility’s service territory is urban or rural, which may affect use patterns and change the effect of TOUs.
+
+To address these gaps, I will investigate whether time-based rate enrollment is related to grid reliability. My independent variable will be the proportion of customers enrolled in time-based rates, including both TOUs and critical peak incentives. My dependent variable will be grid reliability, specifically the System Average Interruption Duration Index (SAIDI), which measures minutes of non-momentary outages per customer per year, and the System Average Interruption Frequency Index, which measures the average number of non-momentary outages per customer per year. I will control for the urbanicity of the utility’s service territory.
+
+I expect that as the proportion of customers enrolled in time-based rates increases overall grid reliability will increase. Some utilities have opt-out or mandatory TOU rates, so even customers unwilling to shift their loads will be enrolled in a TOU. As enrollment increases, I expect diminishing returns. However, several factors complicate the analysis. Assuming all utilities are alike except for whether they have a TOU may not be accurate. Only the most overburdened utilities may be pursuing TOU rates, and a strictly comparative analysis may be misleading. Additionally, TOU policies vary substantially from utility to utility. Poorly designed TOUs may artificially lower the potential effect of well-designed TOUs and make TOUs appear less attractive. To address this, in the future it may be worth expanding the scope of this study to include longitudinal data.
 
 # Sources
 
-@bakareComprehensiveOverviewDemand2023
+- @stelmachExploringHouseholdEnergy2020
+
+Stelmach et al. use data from an online survey of 337 households to investigate which energy-saving strategies households currently practice, which activities households are willing to shift to off-peak hours, the role smart appliances play in willingness to shift, and what motivates energy-saving strategies. They find that people are not willing to shift many common daily activities such as watching television (22% willing to shift), cooking (22% willing to shift), using lights (27% willing to shift), computer use (29% willing to shift), and electric cooling (25% willing to shift). Cleaning activities such as running the dishwasher or the washer/dryer were more flexible. Smart device usage, large households, and small square footage were associated with a greater willingness to shift. This article highlights the importance of consumer psychology during TOU development. Many daily activities still occur during on-peak hours, even when more expensive, because people are not strictly economically rational actors.
+
+- @schittekatteElectricityRetailRate2024
+
+The authors, Schittekatte et al., use historical data to investigate whether TOU rates can reasonably capture the benefits of dynamic pricing while providing consumers with price stability. They find that TOU rates can reasonably shift loads, provided they have a critical peak period. A TOU alone has a Pearson correlation of 0.32, and including a 10-hour critical peak period per year nearly doubles this to 0.74. However, the relative efficiency between a TOU and the CPP depends on load flexibility. Additionally, the authors note that TOUs updated annually perform better than more static TOUs because renewable energy generation increases. This is because the transition to renewable energy creates different supply dynamics. Additionally, TOUs may need to evolve as usage patterns change. The authors recommend rapidly adopting TOUs with a CPP component.
+
+- @time-of-2026
+
+The Massachusetts Department of Energy Resources (DOERS) investigates TOU design principles and submits recommendations to the Department of Public Utilities (Department). Specifically, DOERS discusses rate design, customer experience recommendations, and policy considerations. DOERS notes that current rates do not reflect the varying costs of supply, transmission, and distribution throughout the day, leading to inefficient electricity use. Rather than continuing to use a volumetric rate design based on total usage, DOERS recommends a TOU based on the cost of service. This will mitigate peak demand and avoid costly grid upgrades. Significantly, DOERS notes that load management and technologies, with a TOU as the central mechanism, have the potential to reduce peak demand by 4.5GW in 2030, saving ratepayers nearly \$1 billion per year. By 2050, these savings grow to \$5 billion. They also note that TOUs achieve economic efficiency by promoting electricity use when it is cheapest. DOERS recommends an opt-out, rate-neutral TOU that reflects the cost of service, with peak hours of 4-8 PM.
+
+- @kahn-lang2025
+
+The authors, Jenya Kahn-Lang, Yuqi Zhu, Karen Palmer, and Peter Cappers, at Resources for the Future, study how time-varying rate designs can incentivize customers to reduce energy use during peak high-cost periods. Specifically, they investigate what we can learn from past time-based rate designs and what gaps exist in our understanding. To do so, they reviewed 100 utility evaluations and papers. The authors find that time-based rates reduce peak demand by participant by 16 percent. However, estimates varied widely, so the authors could not rule out no reduction in peak load, though they attribute some of this variation to different rate designs. The authors estimate that a \$0.10/kWh higher on-peak price premium increases expected on-peak response by 1.3 percentage points. Opt-out rate designs had higher participation rates than opt-in designs; however, opt-out designs had only about half the effect per participating customer. A likely contributor is that in opt-out designs, many customers may not know they are on a time-based plan. The authors also note that CPP rates are most effective for reducing peak loads.
+
+- @muttaqeeTimeUsePricing2024
+
+Muttaquee et al. analyzed how likely people would be to shift their electricity use to off-peak hours if on-peak electricity prices doubled. To do so, they surveyed 804 Californian households using an online survey. The results showed that although TOUs may have less impact than previously thought because some residents already reported doing activities off-peak, TOUs still reduce peak demand. Cleaning activities were the most flexible: 62% of the sample were willing to wash/dry clothes, and 55% were willing to shift washing dishes. However, a quarter of respondents already reported doing these activities regardless. People were less willing to shift entertainment, cooling, and heating/cooling. Additionally, the authors found that respondents reported shifting activities to midday or nighttime rather than late at night or early morning. This creates the potential for secondary peaks when people begin deferred activities at the same time.
 
 # Data
 
-Describe your proposed data here.
+Provide a link to the data, describe it, and indicate some of the variables in the data that you think you could use to test a hypothesis.
+
+My proposed data source is the Annual Electric Power Industry Report, [Form EIA-861](https://www.eia.gov/electricity/data/eia861/) detailed data files from the United States Energy Information Administration. The Annual Electric Power Industry Report is a census of electric utilities, energy service providers, and distribution companies. The Dynamic Pricing, Operational Data, Reliability, and Sales to Ultimate Customers sections will be most helpful.
+
+Variables of interest:
+
+- SAIDI
+
+- SAIFI
+
+- Summer Peak Demand
+
+- Winter Peak Demand
+
+- Proportion of customers enrolled in time-based rates
+
+- Time-based rate type (i.e. TOU, real time pricing, variable peak pricing, critical peak pricing, critical peak rebate)
+
+I will also use data from Unites States Department of Agriculture [Rural-Urban Compendium Codes](https://www.ers.usda.gov/data-products/rural-urban-continuum-codes) to classify how rural/urban a utility's service territory is.
 
 # References
+
+::: {#refs}
+:::
