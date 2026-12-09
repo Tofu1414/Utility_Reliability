@@ -403,3 +403,227 @@ table1 <- data %>%
 
 table1
 
+
+#################################################################################
+### GIS
+##################################################################################
+
+#| label: "utility boundaries/teritories"
+library(sf)
+library(janitor)
+
+territories <- st_read(
+  "electric-retail-service-territories.gpkg"
+) 
+
+territories <- territories %>%
+  janitor::clean_names() %>%
+  rename(utility_name = name)
+
+territories <- territories %>%
+  mutate(
+    utility_name = utility_name %>%
+      str_to_upper() %>%
+      str_replace_all("&", " AND ") %>%
+      str_replace_all("\\bCO\\b", " COMPANY ") %>%
+      str_replace_all("\\bLT\\b", " LIGHT ") %>%
+      str_replace_all("\\bELEC\\b", " ELECTRIC ") %>%
+      str_replace_all("\\bPWR\\b", " POWER ") %>%
+      str_replace_all("\\bASSN\\b", " ASSOCIATION ") %>%
+      str_replace_all("\\bASSOC\\b", " ASSOCIATION ") %>%
+      str_replace_all("\\bCOOP\\b", " COOPERATIVE ") %>%
+      str_replace_all("\\bCORP\\b", " CORPORATION ") %>%
+      str_replace_all("\\bLLC\\b", " ") %>%
+      str_replace_all("\\bINC\\b", " ") %>%
+      str_replace_all("[,.]", " ") %>%
+      str_squish()
+  )
+
+library(stringdist)
+
+# Helper: extract distinct (utility_name, state) without geometry
+distinct_util_state <- function(x) {
+  x %>%
+    st_drop_geometry() %>%
+    distinct(utility_name, state)
+}
+
+# ------------------------------------
+# 0. Initial unmatched & fuzzy candidates by (utility_name, state)
+# ------------------------------------
+
+data_unmatched <- distinct_util_state(data) %>%
+  anti_join(
+    distinct_util_state(territories),
+    by = c("utility_name", "state")
+  )
+
+territory_keys <- distinct_util_state(territories) %>%
+  rename(
+    utility_name.territory = utility_name,
+    state.territory = state
+  )
+
+fuzzy_matches <- data_unmatched %>%
+  rename(
+    utility_name.data = utility_name,
+    state.data = state
+  ) %>%
+  # Restrict candidate territories to the same state when state is known
+  inner_join(
+    territory_keys,
+    by = c("state.data" = "state.territory"),
+    relationship = "many-to-many"
+  ) %>%
+  mutate(
+    distance = stringdist(
+      utility_name.data,
+      utility_name.territory,
+      method = "jw",
+      p = 0.1
+    )
+  ) %>%
+  group_by(utility_name.data, state.data) %>%
+  slice_min(
+    distance,
+    n = 3,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  arrange(state.data, utility_name.data, distance)
+
+# ------------------------------------
+# 1. Manual crosswalk (keyed by territory name + state)
+# ------------------------------------
+
+manual_matches <- tribble(
+  ~utility_name.data, ~state.data, ~utility_name.territory, ~state.territory,
+  
+  # Naming discrepancies
+  "CITY OF STURGIS - (MI)", "MI", "CITY OF STURGIS", "MI",
+  "COAST ELECTRIC POWER ASSOCIATION - (MS)", "MS", "COAST ELECTRIC POWER ASSOCIATION", "MS",
+  "COASTAL ELECTRIC MEMBER CORPORATION - (GA)", "GA", "COASTAL ELECTRIC MEMBER CORPORATION", "GA",
+  "COLUMBIA POWER SYSTEM - (TN)", "TN", "COLUMBIA POWER SYSTEM", "TN",
+  "CONSUMERS ENERGY COMPANY - (MI)", "MI", "CONSUMERS ENERGY COMPANY", "MI",
+  "MIDWEST ELECTRIC - (OH)", "OH", "MIDWEST ELECTRIC", "OH",
+  "MIDWEST ELECTRIC MEMBER CORPORATION - (NE)", "NE", "MIDWEST ELECTRIC MEMBER CORPORATION", "NE",
+  "MIDWEST ENERGY COOPERATIVE - (MI)", "MI", "MIDWEST ENERGY COOPERATIVE", "MI",
+  "CITY OF MILAN - (TN)", "TN", "CITY OF MILAN", "TN",
+  "CONSUMERS ENERGY COOPERATIVE - (IA)", "IA", "CONSUMERS ENERGY", "IA",
+  
+  # Corporate rebranding
+  "AES INDIANA", "IN", "INDIANAPOLIS POWER AND LIGHT COMPANY", "IN",
+  
+  # FirstEnergy merger
+  "FIRSTENERGY PENNSYLVANIA ELECTRIC COMPANY", "PA", "METROPOLITAN EDISON COMPANY", "PA",
+  "FIRSTENERGY PENNSYLVANIA ELECTRIC COMPANY", "PA", "PENNSYLVANIA ELECTRIC COMPANY", "PA",
+  "FIRSTENERGY PENNSYLVANIA ELECTRIC COMPANY", "PA", "PENNSYLVANIA POWER COMPANY", "PA",
+  "FIRSTENERGY PENNSYLVANIA ELECTRIC COMPANY", "PA", "WEST PENN POWER COMPANY", "PA",
+  
+  # MPD merger
+  "MPD ELECTRIC COOPERATIVE", "SC", "MARLBORO ELECTRIC COOPERATIVE", "SC",
+  "MPD ELECTRIC COOPERATIVE", "SC", "PEE DEE ELECTRIC COOPERATIVE", "SC"
+)
+
+# ------------------------------------
+# 2. Reconcile utility names and states
+# ------------------------------------
+
+territories_matched <- territories %>%
+  left_join(
+    manual_matches,
+    by = c("utility_name" = "utility_name.territory", "state" = "state.territory"),
+    relationship = "many-to-one"
+  ) %>%
+  mutate(
+    utility_name_original = utility_name,
+    state_original = state,
+    utility_name = coalesce(utility_name.data, utility_name),
+    state = coalesce(state.data, state)
+  ) %>%
+  select(-utility_name.data, -state.data)
+
+# ------------------------------------
+# 3. Verify remaining unmatched (utility_name, state) pairs
+# ------------------------------------
+
+remaining_unmatched <- distinct_util_state(data) %>%
+  anti_join(
+    distinct_util_state(territories_matched),
+    by = c("utility_name", "state")
+  )
+
+print(remaining_unmatched)
+
+# ------------------------------------
+# 4. Filter, fix exceptions, and consolidate per (utility_name, state)
+# ------------------------------------
+
+territories_final <- territories_matched %>%
+  # Correct FirstEnergy's administrative state before filtering/grouping
+  mutate(
+    state = if_else(
+      utility_name == "FIRSTENERGY PENNSYLVANIA ELECTRIC COMPANY",
+      "PA",
+      state
+    )
+  ) %>%
+  # Exclude the unrelated Alabama utility
+  filter(
+    !(utility_name == "SOUTHERN PINE ELECTRIC COOPERATIVE" & state == "AL")
+  ) %>%
+  # Retain only matching (utility_name, state) pairs in the research sample
+  semi_join(
+    distinct_util_state(data),
+    by = c("utility_name", "state")
+  ) %>%
+  filter(!is.na(utility_name), !is.na(state)) %>%
+  select(utility_name, state) %>%
+  st_make_valid() %>%
+  group_by(utility_name, state) %>%
+  summarise(.groups = "drop") %>%
+  mutate(
+    shape_area = as.numeric(
+      units::set_units(st_area(.), mi^2)
+    )
+  )
+
+# Guarantee strictly one row per unique (utility_name, state)
+stopifnot(
+  nrow(territories_final) ==
+    nrow(distinct(distinct_util_state(territories_final), utility_name, state))
+)
+
+
+
+
+data_long <- data %>%
+  filter(ownership != "State") %>%
+  pivot_longer(
+    cols = starts_with("tvr_"),
+    names_to = "type",
+    values_to = "offers"
+  )
+
+
+tvr_freq <- data_long
+
+
+library(sf)
+library(tidyverse)
+
+territories <- st_read("electric-retail-service-territories.shp") %>%
+  janitor::clean_names()
+  
+
+
+mergers <- map(years, \(yr) {
+  
+  read_excel(
+    sprintf("Mergers_%d.xlsx", yr),
+    na = c("N/A", ".", "n/a")
+  ) %>%
+    janitor::clean_names()
+  
+}) %>%
+  list_rbind()
