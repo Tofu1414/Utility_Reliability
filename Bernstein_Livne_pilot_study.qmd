@@ -1,0 +1,1248 @@
+---
+title: "Pricing for Reliability: An Empirical Analysis of Time-Varying Rate Enrollment Across U.S. Electric Utilities"
+author: "Aviv Bernstein Livne"
+
+execute:
+  echo: false
+  message: false
+  warning: false
+
+bibliography: grid.bib
+csl: american-political-science-association.csl
+
+abstract: >
+  Concerns about grid reliability and utility costs have been rising as the United States grapples with rapidly growing electric demand. Policymakers and regulators have been exploring solutions such as time-varying rates (TVRs) to support higher demand while minimizing costly infrastructure upgrades. This analysis examined the relationship between TVR enrollment and grid reliability, and how that relationship varies by utility ownership type. I created a TVR index, weighted by the proportion of residential, commercial, industrial, and transportation sales, to represent TVR enrollment. The System Average Interruption Frequency Index (SAIFI), excluding major event days, was regressed on the TVR index and other control variables via a quadratic ordinary least squares (OLS) analysis. A dataset was constructed using longitudinal data from 2014 to 2025 from the United States Energy Information Administration (EIA) Form-861 Annual Electric Power Industry Report. A secondary quadratic OLS analysis separated investor-owned utilities (IOUs), cooperatives, and municipal utilities to assess whether this relationship held across regulatory structures. Pooled regression results suggest a statistically significant, quadratic association between TVR enrollment and SAIFI, with predicted SAIFI decreasing by up to 28% before partially rebounding at higher enrollment levels. When examining utility ownership types separately, neither TVR coefficient was individually statistically significant for IOUs, but TVR enrollment was associated with estimated maximum decreases in predicted SAIFI of 41% for cooperatives and 54% for municipal utilities. Although the regression cannot explain why TVR coefficients for IOUs are not individually statistically significant, this may reflect the regulatory and financial incentives IOUs have to maintain minimum reliability standards through other mechanisms and should not be construed as evidence that IOUs should not pursue TVRs. Broadly, this study provides evidence that TVRs may be an effective avenue for managing grid loads and maintaining reliability.
+
+papersize: letter
+
+margin-left: 1in
+margin-right: 1in
+margin-top: 1in
+margin-bottom: 1in
+
+fig-cap-location: top
+tbl-cap-location: top
+
+format:
+  pdf:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    linestretch: 2
+    include-in-header:
+      text: |
+        \usepackage{wrapfig}
+        \usepackage{adjustbox}
+        \usepackage{setspace}
+        \usepackage{caption}
+        \captionsetup[figure]{font=it,labelfont=it,position=top}
+        \captionsetup[table]{font=it,labelfont=it,position=top}
+        \usepackage{needspace}
+---
+
+\raggedright
+
+\setlength{\parindent}{20pt}
+
+# Introduction
+
+For much of the past two decades, increased energy efficiency and LED lights kept annual load growth steady at about 0.5%. Since 2022, annual load growth has increased to about 3%, and loads are expected to rise 15.8% from 2025 to 2030 [@zotero-item-714]. Aging grid hardware is ill-equipped to handle these loads, contributing to electrical disruptions and outages. [@zotero-item-714]. Sixty-four thousand miles of high-voltage lines are already at full capacity [@zotero-item-746]. In 2024, the United States spent \$15.1 billion on transmission upgrades, up from \$9.2 billion in 2022 [@zotero-item-714]. As future loads increase, spending to build enough infrastructure to maintain reliability will rise. Despite these investments, the grid can still overload during peak usage, particularly in the summer when hot temperatures drive widespread air conditioning use, causing reliability issues [@zotero-item-806].
+
+Grid demand depends on several factors, including the time of day, season, extreme weather, and other localized factors. Weekday loads tend to peak in the afternoon as people return home from work and drop late at night and early in the morning when people are asleep [@muttaqeeTimeUsePricing2024; @zotero-item-710]. To support peak demand, utilities rely on peaker plants that often run only a few hours a day, during the year's largest peak loads [@zotero-item-802; @schittekatteElectricityRetailRate2024]. Operating peaker plants raises costs during peak periods, and larger peaks require upgrades to transmission and distribution infrastructure, which increase the cost of service. This means some capacity goes unused most of the time, and grid upgrades may be mitigated if expected peak growth shifts to periods of grid underutilization [@muttaqeeTimeUsePricing2024].
+
+
+A standard residential utility tariff often includes a monthly fee and a per-kWh volumetric charge [@zotero-item-710]. In contrast, Time Varying Rates (TVRs) utility tariffs are designed to incentivize consumers to shift electricity use during high-demand periods by increasing prices during "on-peak" periods and shifting some use to "off-peak" [@zotero-item-709]. By minimizing peaks, the need for costly capital infrastructure upgrades may be mitigated [@langIncreasingVoluntaryEnrollment2023].
+
+Existing research on TVRs primarily studies residential or transportation TVRs in isolation, without controlling for coexisting commercial and industrial TVRs. Additionally, it is typically focused on quantifying peak load reductions, consumer psychology, policy designs, and barriers. I am not aware of any studies that directly examine the relationship between TVRs and grid reliability. To address this gap, I use Form 861 data from the United States Energy Information Administration  to investigate whether TVR enrollment is related to grid reliability, specifically the System Average Interruption Frequency Index (SAIFI), which measures the number of non-momentary outages per customer per year. Rather than trying to separate the interdependent effects of TVRs within a customer class, I regress cumulative TVRs across customer types on SAIFI to answer my research questions: What is the relationship between TVR enrollment and grid reliability, and how does this relationship vary by utility ownership type? Additionally, are critical peak pricing structures associated with grid reliability?
+
+As grid stress increases, TVRs appear to be an attractive, low-cost option to reduce the need for grid upgrades. However, policymakers need information on whether TVRs meaningfully improve grid resilience while minimizing customer inconvenience.
+
+# Background
+
+Research on TVRs and grid reliability is nascent, though research on TVRs and peak load reduction, particularly in the residential and transportation sectors, is emerging. This research is relevant to the TVR-grid reliability relationship because peak demand reduction is the mechanism by which TVRs can, in theory, improve grid reliability. Prior research shows that customer response to TVRs is not uniform and may be influenced by several factors, including TVR type, policy design and marketing, and customer response [@matisoffReviewBarriersImplementing2020; @choiWhyHaveVoluntary2019].
+
+## Type of TVR
+
+A Time of Use (TOU) rate is the most widely used TVR and is composed of two or more volumetric rates where the “on-peak” per kWh price is greater than the “off-peak” per kWh price. Some TOUs also contain a “mid-peak” period where prices are less than on-peak periods but greater than off-peak periods. Off, mid, and on-peak periods are predefined hourly periods [@zotero-item-709]. @zotero-item-710 finds that TOUs reduce peak demand by residential participants by 16 percentage points, though this estimate was heterogeneous. However, peak load reduction estimates varied widely, so the authors could not reject the null hypothesis. @zotero-item-710 attribute this variation to different rate designs and marketing efforts rather than evidence that well-designed TOUs do not support peak load reductions.
+
+@qiuEffectsVoluntaryTimeofUse2018 suggests that peak demand reductions under TVR tariffs are not unique to the residential sector and found that commercial customers enrolled in a TOU had a peak demand load that was 5% lower than that of commercial customers that were not enrolled in a TOU. However, the authors note that commercial customers in different sectors have different electric load patterns, and their findings should not be overgeneralized given the small sample size. @kholerdiInteractiveTimeofuseDemand2021 similarly found that TOUs reduced peak demand loads by 18.6% for commercial customers and 7.5% for industrial customers. Reductions in peak demand loads were also observed in the transportation sector, with @kaurTimeofUseTariffRates2023 finding that EV TOUs reduce peak load by approximately 6%- 7%.
+
+In Variable Peak Pricing (VPP), on-peak period pricing fluctuates in real time based on grid conditions, while off-peak periods retain a volumetric rate. Real Time Pricing is a tariff in which the price of electricity is adjusted throughout the day based on wholesale prices and demand. Research has consistently shown that while these rate designs more closely track wholesale prices, average consumer response decreases, likely because it is difficult to track the most cost-effective times to use electricity and because the programs are overly complicated [@matisoffReviewBarriersImplementing2020].
+
+Critical Peak Pricing is a period when prices may rise significantly during critical peak events; rather than a feature of day-to-day utility billing, it is an event-based tariff. Critical peak events are typically declared at least a day in advance when unusually high electricity usage is expected, for example during a heat wave [@zotero-item-762]. The number of critical peak events is capped, typically between 12 and 20 days. A Critical Peak Rebate or Peak-time rebate is a rebate provided to customers if they reduce their electrical consumption during critical peak events [@zotero-item-763]. Critical peak incentives can be combined with a TOU to further shift loads during critical peak events [@schittekatteElectricityRetailRate2024; @zotero-item-710].
+
+## TVR Designs
+
+Several policy design factors contribute to a TVR’s success, including on- and off-peak hours, pricing, marketing and outreach, opt-in/out or mandatory enrollment, and critical peak periods.
+
+Peak lengths matter because longer peaks require more behavior change than shorter peaks, where it may be easier for consumers to shift their electricity use [@langIncreasingVoluntaryEnrollment2023]. This may be because people have different willingness to shift activities. Many common daily activities, such as watching television (22% willing to shift), cooking (22% willing to shift), using lights (27% willing to shift), computer use (29% willing to shift), and electric cooling (25% willing to shift), are inflexible. Cleaning activities such as running the dishwasher or the washer/dryer were more flexible [@stelmachExploringHouseholdEnergy2020]. However, @muttaqeeTimeUsePricing2024 found that a quarter of respondents already reported shifting cleaning activities regardless, which may limit the ability of people who already complete these activities off-peak to shift their electric usage further. Longer peak periods require more change in customer behavior and may make people more hesitant to enroll. @langIncreasingVoluntaryEnrollment2023 found that each additional on-peak hour decreases TOU plan enrollment by 2.5%.
+
+The price differential between on- and off-peak hours also matters because greater savings potential can motivate people to shift activities they otherwise would not. The median price differential between on-peak and off-peak hours is 2.7 to 1, which averages $0.10/kWh [@stelmachExploringHouseholdEnergy2020]. @zotero-item-710 estimates that a $0.10/kWh higher on-peak price premium increases expected on-peak response by 1.3 percentage points. However, increased response may come at the expense of lower overall enrollment by reducing participation among risk-averse individuals [@langIncreasingVoluntaryEnrollment2023].
+
+Research has consistently found that opt-out rate designs have high participation rates. For example, @zotero-item-710 found that opt-out designs increase enrollment by about 80%, likely because customers are inattentive to their rate options. Opt-in TVR rates tend to be low, but offering multiple TOU plans can increase enrollment by 14.2% by letting customers compare plans and choose one that meets their needs [@langIncreasingVoluntaryEnrollment2023].
+
+## TVRs and Grid Resilience
+
+Although prior research has shown TVRs can reduce peak demand, it has not yet explored whether TVRs can meaningfully improve grid resilience. To address this gap, this study seeks to quantify this relationship. I expect that as the proportion of customers enrolled in time-based rates increases, overall grid reliability will initially increase; however, uptake of TOU rates will have diminishing returns at higher enrollment levels, which generally indicate opt-out or mandatory TOU structures.
+
+# Data
+
+The primary data source is the Annual Electric Power Industry Report (Form EIA-861), a census of United States electric utilities and power marketers conducted by the United States Energy Information Administration [@zotero-item-713]. Reporting requirements vary by utility, so this study includes only utilities that reported both TVR and reliability information. The sample is limited to cooperatives, investor-owned utilities (IOUs), and municipal utilities because these ownership categories provide enough observations for meaningful statistical analyses. The dataset spans 2014–2025 and contains 3,858 utility-state-year observations. State-level differentiation accounts for utilities that operate across multiple states, report separately, and are subject to different regulatory environments.
+
+```{r}
+#| label: "packages"
+
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(sf)
+library(gt)
+library(fixest)
+library(modelsummary)
+```
+
+```{r}
+#| label: load-analysis-data
+#| include: false
+
+est_data <- readRDS("est_data.rds")
+```
+
+Because the effects of TVRs on peak load and electric grid resilience may be too interdependent to separate if a utility has TVRs for multiple customer types, I constructed an index that represents a combined score between 0 and 100 for TVR enrollment across residential, commercial, industrial, and transportation customer types. The TVR index is defined as
+$$\text{TVR Index}j = \sum{i=1}^{4} s_{ij} e_{ij}$$ {#eq-tvr}
+
+Where $s$ is the proportion of electricity sales by volume, $e$ is the percentage of customers enrolled in TVRs, $i$ is the customer sector, and $j$ is the unique combination of utility, state, and year. Electricity sales rather than customer counts weight the index to account for differences in electricity consumption across sectors.
+
+One utility-state-year observation was excluded because the utility reported nearly twice as many industrial customers enrolled in time-varying rates as it reported serving, causing the TVR Index to far exceed its upper bound of 100.
+
+The dependent variable is the System Average Interruption Frequency Index (SAIFI), excluding major event days (MEDs). SAIFI measures the average annual number of sustained service interruptions per customer, as defined by the Institute of Electrical and Electronics Engineers (IEEE) Standard 1366 [@IEEEGuideElectric]:
+$$\text{SAIFI} = \frac{\sum_{i=1}^{n} N_i}{N_T}$$ {#eq-saifi}
+
+where $N_i$ is the number of customers affected by interruption $i$, $N_T$ is the number of customers served, and $n$ is the total number of sustained interruption events during the reporting year. IEEE Standard 1366 defines MEDs as days when the daily System Average Interruption Duration Index (SAIDI) exceeds a statistically determined threshold.
+
+Although excluding MEDs may remove some interruptions attributable to excessive grid loads, it reduces the influence of exceptional disruptions and allows the analysis to focus on routine reliability. SAIFI was selected over SAIDI because the latter also reflects a utility’s capacity to restore service, which may be influenced by factors such as staffing and resource availability. For example, a utility with reliable infrastructure may have fewer outages than a utility with overburdened infrastructure but may have longer outages if it is short-staffed.
+
+Additional variables of interest include total sales volume, rescaled to  TWh. A critical peak binary variable was created: 1 if a utility reported CPP or a critical peak rebate, and 0 if it reported neither.
+
+Electric retail service territory GIS data was obtained from the HIFLD Next project [@zotero-item-803]. Because GIS data was only available for 2022, I used EIA-861 merger data to identify utility territory changes and manually corrected the affected territories. Customer density, a proxy for urbanicity, was calculated by dividing the number of customers by the service territory area in square kilometers. Service territories were constructed for 3,779 of the 3,858 observations (98%). Observations for which historical boundaries could not be reliably reconstructed were excluded from analyses requiring customer density.
+
+```{r}
+#| label: gis-coverage
+#| include: false
+
+# Calculate geographic coverage of the analytical sample
+gis_coverage <- est_data %>%
+  summarise(
+    total_observations = n(),
+    matched_territories = sum(!is.na(area_km2)),
+    unmatched_territories = sum(is.na(area_km2)),
+    coverage_pct = round(
+      100 * matched_territories / total_observations, 2
+    )
+  )
+```
+
+@tbl-descriptive-stats and @tbl-descriptive-stats-categorical summarize the analytical variables. Utilities experienced an average of 1.26 non-momentary service interruptions per customer annually, excluding major event days (SD = 0.96). The TVR Index has a mean of 11.88 and a median of 2.88, with relatively high TVR enrollment concentrated in a smaller subset of observations. The appendix provides detailed enrollment rates by utility ownership, customer sector, and year in Table \ref{tbl-tvr_enroll}, and @fig-index-hist shows a histogram of the TVR index.
+
+Similarly, the substantial differences between the means and medians of total electricity sales and customer density reflect considerable heterogeneity in utility size and service territory characteristics. Cooperatives constitute the largest share of observations (44.87%), followed by IOUs (33.49%) and municipal utilities (21.64%). Critical peak pricing or rebates are present in 19.70% of observations.
+
+```{r}
+#| label: descriptive-stats
+
+descriptive_stats_table <- est_data %>%
+  st_drop_geometry() %>%
+  select(
+    saifi_without_med,
+    index,
+    total_sales,
+    customer_density
+  ) %>%
+  summarise(
+    across(
+      everything(),
+      list(
+        N = ~ sum(!is.na(.)),
+        Mean = ~ mean(., na.rm = TRUE),
+        SD = ~ sd(., na.rm = TRUE),
+        Min = ~ min(., na.rm = TRUE),
+        Median = ~ median(., na.rm = TRUE),
+        Max = ~ max(., na.rm = TRUE)
+      ),
+      .names = "{.col}__{.fn}"
+    )
+  ) %>%
+  pivot_longer(
+    everything(),
+    names_to = c("Variable", ".value"),
+    names_sep = "__"
+  ) %>%
+  mutate(
+    Variable = recode(
+      Variable,
+      saifi_without_med = "SAIFI (excluding MEDs)",
+      index = "TVR Enrollment Index",
+      total_sales = "Total Electricity Sales",
+      customer_density = "Customer Density"
+    )
+  ) %>%
+  gt::gt(
+    rowname_col = "Variable"
+  ) %>%
+  gt::tab_stubhead(label = "Variable") %>%
+  gt::fmt_number(
+    columns = c(Mean, SD, Min, Median, Max),
+    decimals = 2
+  ) %>%
+  gt::fmt_integer(
+    columns = N
+  ) %>%
+  gt::sub_missing(missing_text = "—") %>%
+  gt::cols_align(
+    align = "center",
+    columns = everything()
+  ) %>%
+  tab_source_note(
+    source_note = md(
+      "Maximum TVR Index value (100.33) reflects minor rounding in the index calculation. Customer density measures thousands of customers per square kilometer."
+    )
+  ) %>%
+  gt::tab_options(
+    table.width = "auto",
+    table.font.size = gt::px(12),
+    data_row.padding = gt::px(2),
+    column_labels.padding = gt::px(4),
+    row_group.padding = gt::px(4),
+    heading.padding = gt::px(4),
+    table_body.hlines.style = "none"
+  )
+
+```
+
+```{r}
+categorical_stats_table <- bind_rows(
+  est_data %>%
+    st_drop_geometry() %>%
+    count(crt_peak, name = "Frequency") %>%
+    mutate(
+      Variable = "Critical Peak Pricing",
+      Category = if_else(crt_peak == 1, "Yes", "No"),
+      Percentage = Frequency / sum(Frequency)
+    ) %>%
+    select(Variable, Category, Frequency, Percentage),
+
+  est_data %>%
+    st_drop_geometry() %>%
+    count(ownership, name = "Frequency") %>%
+    mutate(
+      Variable = "Utility Ownership",
+      Category = as.character(ownership),
+      Percentage = Frequency / sum(Frequency)
+    ) %>%
+    select(Variable, Category, Frequency, Percentage)
+) %>%
+  gt::gt(
+    groupname_col = "Variable",
+    rowname_col = "Category"
+  ) %>%
+  gt::tab_stubhead(label = "Category") %>%
+  gt::fmt_integer(
+    columns = Frequency
+  ) %>%
+  gt::fmt_percent(
+    columns = Percentage,
+    decimals = 2
+  ) %>%
+  gt::cols_align(
+    align = "center",
+    columns = everything()
+  ) %>%
+  gt::tab_style(
+    style = gt::cell_text(weight = "bold"),
+    locations = gt::cells_row_groups()
+  ) %>%
+  gt::tab_options(
+    table.width = "auto",
+    table.align = "center",
+    table.font.size = gt::px(12),
+    data_row.padding = gt::px(2),
+    column_labels.padding = gt::px(4),
+    row_group.padding = gt::px(4),
+    heading.padding = gt::px(4),
+    heading.title.font.size = gt::px(16),
+    table_body.hlines.style = "none"
+  )
+
+```
+
+```{r}
+#| label: tbl-descriptive-stats
+#| tbl-cap: "Descriptive Statistics for Continuous Variables"
+
+descriptive_stats_table
+```
+
+```{r}
+#| label: tbl-descriptive-stats-categorical
+#| tbl-cap: "Descriptive Statistics for Categorical Variables"
+
+categorical_stats_table
+```
+
+# Research Design
+
+This paper takes a different approach from existing published research by conducting a pooled Ordinary Least Squares quadratic regression with year fixed effects on longitudinal utility data from 2014 to 2025. The year fixed effects account for common annual shocks affecting electric utilities. A local utility fixed-effects term was not included because annual incremental changes in enrollments were not substantial, and annual volatility from extreme weather, equipment failures, and other systemic factors would likely obscure the potential effects of TVRs in an 12-year sample.
+
+The independent variable of interest is the TVR Index, and the dependent variable is SAIFI excluding MEDs. I hypothesize that as TVR adoption initially increases, SAIFI decrease by easing peak-demand stress, but SAIFI partially rebound at higher levels. That reversal may occur because high-enrollment programs are likely disproportionately opt-out or mandatory, which prior research links to weaker responses to price signals. A quadratic term fits this hypothesis because it doesn't force a constant marginal effect of TVR enrollment. As the longitudinal dataset includes multiple observations from the same utility, standard errors are clustered at the utility-state reporting unit (which accounts for local branches of the same utility across multiple states) to correct for potential within-utility correlation and heteroskedasticity.
+
+I controlled for utility ownership, with IOUs as the reference category, because IOUs are typically directly regulated by a state board or commission that can mandate TVRs and reliability measures. Cooperatives and municipal utilities are generally subject to a mix of state, local, and federal rules but are not regulated by a single entity. Cooperatives are customer-owned, and municipal utilities typically have elected boards that may affect both TVR availability and reliability.
+
+I controlled for total sales volume as a proxy for utility size. Larger utilities may be more likely to offer TVRs because they have greater information technology and administrative capacity, which may also help them prevent, identify, and respond to outages. I included a critical peak pricing or rebate indicator to test whether utilities with critical peak periods are more reliable than those without. I also controlled for customer density as a proxy for how urban a service territory is, because concentrated infrastructure may be easier to maintain than dispersed infrastructure. Electricity usage patterns may also differ between urban and rural areas.
+
+My regression model is
+
+$$\begin{aligned}
+\text{SAIFI}_j =\;& \beta_0
++\beta_1\,\text{TVR Index}_j
++\beta_2\,\text{TVR Index}_j^2\\
+&+\beta_3\,\text{Critical Peak}_j
++\beta_4\,\text{Cooperative}_j
++\beta_5\,\text{Municipal}_j\\
+&+\beta_6\,\text{Total Sales}_j
++\beta_7\,\text{Customer Density}_j
++\delta_{t(j)}+\varepsilon_j
+\end{aligned}$$
+
+Where $j$ represents a unique utility-state-year observation, $\delta_{t(j)}$ represents the year fixed effect associated with observation $j$, and $\varepsilon_j$ is the error term. Investor-owned utilities serve as the reference category for utility ownership. The average adjusted SAIFI predictions are calculated at TVR Index values ranging from 0 to 100 in increments of 10. These predictions facilitate comparisons of estimated reliability for varying enrollment levels and allow for examination of the magnitude and direction of the hypothesized rebound.
+
+Secondary quadratic regressions are estimated separately for investor-owned, cooperative, and municipal utilities to examine potential heterogeneity across ownership structures.
+
+$$\begin{aligned}
+\text{SAIFI}_j =\;& \beta_{0k}
++\beta_{1k}\text{TVR Index}_j
++\beta_{2k}\text{TVR Index}_j^2\\
+&+\beta_{3k}\text{Critical Peak}_j
++\beta_{4k}\text{Total Sales}_j\\
+&+\beta_{5k}\text{Customer Density}_j
++\delta_{k,t(j)}+\varepsilon_j
+\end{aligned}$$ 
+
+Where $j$ represents a unique utility-state-year observation, $k$ represents the utility ownership type, $\delta_{k,t(j)}$ represents the ownership-specific year fixed effect, and $\varepsilon_j$ is the error term. I estimate the regression separately for each ownership type instead of adding an interaction term. Separate estimates let every coefficient, including those on the controls, vary by ownership type. In contrast, interacting only the TVR terms with utility ownership would constrain the coefficients on the control variables to be equal across ownership types. Given the regulatory differences, this assumption is difficult to justify. Both models are considered because the pooled regression benefits from a larger sample size. In contrast, the ownership-specific regression model offers estimates more relevant to policymakers who likely regulate a specific utility type.
+
+Neither regression can determine causality because it uses observational data and may be vulnerable to omitted variable bias, for example, other utility grid resilience or reliability efforts, climate, infrastructure age, and utility budgets.
+
+# Results
+
+```{r}
+#| label: create-saifi-tvr-enrollment-pooled
+#| include: false
+
+
+index_SAIFI_scatter_pooled <- est_data %>%
+  ggplot(aes(x = index, y = saifi_without_med)) +
+  geom_point(
+    aes(color = factor(
+      crt_peak,
+      levels = c(0, 1),
+      labels = c("No", "Yes")
+    )),
+    alpha = 0.5,
+    size = 1.5
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x + I(x^2),
+    color = "black",
+    fill = "#4477AA",
+    alpha = 0.15,
+    linewidth = 0.8,
+    se = TRUE
+  ) +
+  coord_cartesian(ylim = c(0, 5)) +
+  scale_y_continuous(breaks = seq(0, 5, 1)) +
+  labs(
+    x = "Sales-Weighted TVR Enrollment Index",
+    y = "SAIFI (Interruptions per Customer)"
+  ) +
+  scale_color_manual(
+    name = "Critical Peak Pricing or Rebate",
+    values = c(
+      "No" = "#CC6677",
+      "Yes" = "#4477AA"
+    ),
+    labels = c(
+      "No" = "Not Reported",
+      "Yes" = "Reported"
+    )
+  ) +
+  theme_classic() +
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.title.position = "left"
+  )
+```
+
+The pooled regression model was statistically significant ($F(7,485)=10.27$, $p<0.001$) and accounted for approximately 10.0% of the variation in SAIFI. The TVR index ($b=-0.01302$, $p=0.001$) and its quadratic term ($b=0.00011$, $p=0.011$) were statistically significant predictors.
+
+```{r}
+#| label: pooled-regression-fe
+
+model_quad_fe <- feols(saifi_without_med ~ index + I(index^2) + total_sales + ownership+ customer_density + crt_peak|  data_year, data = est_data, vcov = ~ utility_state_id)
+
+model_quad <- feols(
+  saifi_without_med ~ index + I(index^2) + crt_peak + ownership + total_sales +
+    customer_density, data = est_data %>%
+    filter(ownership %in% c("Investor Owned", "Cooperative", "Municipal")) %>%
+    mutate(
+      ownership = relevel(factor(ownership), ref = "Investor Owned")),
+  vcov = ~ utility_state_id)
+```
+
+```{r}
+#| label: pooled-regression-table-fe
+
+model_quad_table_fe <- modelsummary(
+  list("Pooled OLS" = model_quad_fe),
+  output = "gt",
+  fmt = 5,
+  estimate = "{estimate}{stars} ({std.error})",
+  statistic = NULL,
+  stars = TRUE,
+  coef_map = c(
+    "index" = "TVR Enrollment Index",
+    "I(I(index^2))" = "TVR Enrollment Index²",
+    "crt_peak" = "Critical Peak Pricing or Rebate",
+    "ownershipCooperative" = "Cooperative",
+    "ownershipMunicipal" = "Municipal",
+    "total_sales" = "Total Electricity Sales (TWh)",
+    "customer_density" = "Customer Density",
+    "(Intercept)" = "Intercept"
+  ),
+  gof_function = function(model) {
+    test <- fixest::wald(model, print = FALSE)
+
+    data.frame(
+      utility_clusters = fixest::fitstat(model, "g")[[1]],
+      year_fe = ifelse("data_year" %in% model$fixef_vars, "Yes", "No"),
+      within_r2 = fixest::fitstat(model, "wr2")[[1]],
+      clustered_f = test$stat,
+      clustered_p = test$p
+    )
+  },
+  gof_map = list(
+    list("raw" = "nobs", "clean" = "Observations", "fmt" = 0),
+    list("raw" = "utility_clusters", "clean" = "Utility Clusters", "fmt" = 0),
+    list("raw" = "year_fe", "clean" = "Year Fixed Effects", "fmt" = 0),
+    list("raw" = "r.squared", "clean" = "R²", "fmt" = 3),
+    list("raw" = "adj.r.squared", "clean" = "Adjusted R²", "fmt" = 3),
+    list("raw" = "within_r2", "clean" = "Within R²", "fmt" = 3),
+    list("raw" = "clustered_f", "clean" = "F-statistic (clustered)", "fmt" = 3),
+    list("raw" = "clustered_p", "clean" = "Model p-value",
+         "fmt" = function(x) format.pval(x, digits = 3, eps = 0.001))
+  )
+) %>%
+  cols_align(
+    align = "left",
+    columns = everything()
+  ) %>%
+  tab_source_note(
+    source_note = md(
+      "Local utility branch clustered standard errors in parentheses.
+      Ownership reference category: Investor-Owned Utilities.
+      Customer density measures thousands of customers per square kilometer.
+      + p < 0.10; * p < 0.05; ** p < 0.01; *** p < 0.001."
+    )
+  ) %>%
+  tab_options(
+    table.width = pct(100),
+    table.font.size = "11pt",
+    data_row.padding = px(2),
+    column_labels.padding = px(3),
+    heading.padding = px(4),
+    heading.title.font.size = "11pt",
+    heading.subtitle.font.size = "11pt",
+    table_body.hlines.style = "none"
+  )
+```
+
+```{=latex}
+\Needspace{4.5in}
+\begin{wraptable}{l}{0.65\textwidth}
+\centering
+\caption{Pooled Quadratic OLS Regression of SAIFI on TVR Enrollment and Utility Characteristics}
+\label{tbl-saifi-tvr-enrollment-pooled}
+\begin{minipage}{\linewidth}
+\singlespacing
+```
+
+```{r}
+#| echo: false
+#| results: asis
+
+model_quad_table_fe %>%
+  gt::as_latex() %>%
+  as.character() %>%
+  gsub("\\\\begin\\{table\\}(\\[[^]]*\\])?", "", .) %>%
+  gsub("\\\\end\\{table\\}", "", .) %>%
+  sub("\\begin{minipage}{\\linewidth}", "\\begin{minipage}{\\linewidth}\n\\footnotesize", ., fixed = TRUE) %>%
+  cat()
+```
+
+```{=latex}
+\end{minipage}
+\end{wraptable}
+```
+
+As Table \ref{tbl-avg-pred-by-index} shows, when the TVR enrollment index is between 0 and 40, a 10-unit increase in the index is associated with an average decrease of approximately 0.085 in predicted SAIFI. Predicted SAIFI remains relatively stable for index values between 40 and 80, reaching a minimum of 0.97 at a TVR index of approximately 59. This represents a 28% decrease in predicted SAIFI compared to utilities with a TVR index of 0. Beyond this point, predicted SAIFI gradually increases, reaching 1.15 at an index value of 100, approximately equivalent to the predicted SAIFI at an index value of 20. 
+
+```{r}
+#| label: "predict"
+
+avg_pred_by_index_fe <- seq(0, 100, by = 10) %>%
+  map_dfr(function(idx_val) {
+    nd <- est_data %>%
+      mutate(index = idx_val)
+
+    preds <- predict(model_quad_fe, newdata = nd)
+
+    tibble(
+      index = idx_val,
+      avg_pred_saifi = mean(preds, na.rm = TRUE)
+    )
+  })
+
+avg_pred_by_index_table_fe <- avg_pred_by_index_fe %>%
+  gt() %>%
+  cols_label(
+    index = "TVR Enrollment Index",
+    avg_pred_saifi = "Predicted SAIFI"
+  ) %>%
+  fmt_number(
+    columns = index,
+    decimals = 0
+  ) %>%
+  fmt_number(
+    columns = avg_pred_saifi,
+    decimals = 2
+  ) %>%
+  cols_align(
+    align = "center",
+    columns = everything()
+  ) %>%
+  tab_options(
+    table.width = pct(100),
+    table.font.size = "11pt",
+    data_row.padding = px(2),
+    column_labels.padding = px(3),
+    heading.padding = px(4),
+    heading.title.font.size = "11pt",
+    heading.subtitle.font.size = "11pt",
+    table_body.hlines.style = "none"
+  )
+```
+
+```{=latex}
+\Needspace{4in}
+\begin{wraptable}{l}{0.48\textwidth}
+\centering
+\captionsetup{font={small,it},labelfont=it}
+\caption{Average Predicted SAIFI by TVR Enrollment}
+\label{tbl-avg-pred-by-index}
+\begin{minipage}{\linewidth}
+\singlespacing
+```
+
+```{r}
+#| echo: false
+#| results: asis
+
+avg_pred_by_index_table_fe %>%
+  gt::as_latex() %>%
+  as.character() %>%
+  gsub("\\\\begin\\{table\\}(\\[[^]]*\\])?", "", .) %>%
+  gsub("\\\\end\\{table\\}", "", .) %>%
+  cat()
+```
+
+```{=latex}
+\end{minipage}
+\end{wraptable}
+```
+
+Utilities with critical peak pricing or rebates have an estimated SAIFI 0.1920 lower than those without (p=0.0057), holding other variables constant. Relative to investor-owned utilities, estimated SAIFI is 0.2455 higher for cooperatives (p=0.0081) and 0.4013 lower for municipal utilities (p<0.001). Results are nearly identical without year fixed effects (@tbl-pooled-regression-no-fe).
+
+@fig-tvr-ownership suggests substantially different TVR index and SAIFI distributions, suggesting that analyzing each separately may better account for differences in the relationship between TVR enrollment and SAIFI across ownership types.
+
+```{r}
+#| label: "SAIFI TVR enrollment"
+#| fig-width: 8
+#| fig-height: 10
+# Recalculate critical peak indicator
+
+est_data <- est_data %>%
+  mutate(
+    crt_peak = as.integer(
+      if_any(
+        starts_with("critical_peak"),
+        ~ .x %in% c("Y", "1")
+      )
+    )
+  )
+
+# Create scatterplot
+
+index_SAIFI_scatter <- est_data %>%
+  ggplot(aes(x = index, y = saifi_without_med)) +
+  geom_point(
+    aes(color = factor(
+      crt_peak,
+      levels = c(0, 1),
+      labels = c("No", "Yes")
+    )),
+    alpha = 0.5,
+    size = 1.5
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x + I(x^2),
+    color = "black",
+    fill = "#4477AA",
+    alpha = 0.15,
+    linewidth = 0.8,
+    se = TRUE
+  ) +
+  facet_wrap(
+    ~ as_factor(ownership),
+    ncol = 3,
+    axes = "all",
+    axis.labels = "all"
+  ) +
+  coord_cartesian(ylim = c(0, 5)) +
+  scale_x_continuous(breaks = seq(0, 100, 20)) +
+  scale_y_continuous(breaks = seq(0, 5, 1)) +
+  labs(
+    x = "Sales-Weighted TVR Enrollment Index",
+    y = "SAIFI (Interruptions per Customer)"
+  ) +
+  scale_color_manual(
+    name = "Critical Peak Pricing or Rebate",
+    values = c(
+      "No" = "#CC6677",
+      "Yes" = "#4477AA"
+    ),
+    labels = c(
+      "No" = "Not Reported",
+      "Yes" = "Reported"
+    )
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.title.position = "left",
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold"),
+    panel.spacing = unit(1.5, "lines")
+  )
+```
+
+```{r}
+#| label: fig-tvr-ownership
+#| fig-cap: "TVR Enrollment and Grid Reliability by Utility Ownership"
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+index_SAIFI_scatter
+```
+
+Accordingly, separate OLS quadratic regressions with year fixed effects were conducted for each ownership type to predict SAIFI, excluding MEDs. The results are available at @tbl-avg-pred-ownership-index. All three regression models were statistically significant, with investor-owned, cooperative, and municipal utilities accounting for approximately 4.3%, 7.7%, and 14.2% of the variance in SAIFI, respectively. A secondary OLS model without the fixed-effect term yielded nearly identical results. See @tbl-ownership-regression-no-fe.
+
+For investor-owned utilities, neither the TVR enrollment index ($b = -0.00814$, $p > 0.05$) nor its quadratic term ($b = 0.00010$, $p > 0.05$) was statistically significant at the 5% level. In contrast, both the TVR enrollment index and its quadratic term were statistically significant predictors for cooperative and municipal utilities, suggesting a nonlinear, U-shaped relationship between TVR enrollment and SAIFI for both ownership types. Critical peak pricing or rebates were negatively associated with SAIFI across all three ownership types but were only statistically significant at the 5% level for cooperative utilities ($b = -0.34579$, $p < 0.01$).
+
+```{r}
+#| label: "uniqe utility type"
+
+# fe
+model_quad_ownership_fe <- feols(
+  saifi_without_med ~
+    index + I(index^2) +
+    crt_peak + total_sales + customer_density | data_year,
+  data = est_data,
+  split = ~ ownership,
+  vcov = ~ utility_state_id
+)
+
+# fe table
+
+model_quad_ownership_table_fe <- modelsummary(
+  model_quad_ownership_fe,
+  output = "gt",
+  fmt = 5,
+  estimate = "{estimate}{stars} ({std.error})",
+  statistic = NULL,
+  stars = TRUE,
+  coef_map = c(
+    "index" = "TVR Enrollment Index",
+    "I(I(index^2))" = "TVR Enrollment Index²",
+    "crt_peak" = "Critical Peak Pricing or Rebate",
+    "total_sales" = "Total Electricity Sales (TWh)",
+    "customer_density" = "Customer Density"
+  ),
+  gof_function = function(model) {
+    test <- fixest::wald(model, print = FALSE)
+
+    data.frame(
+      utility_clusters = fixest::fitstat(model, "g")[[1]],
+      year_fe = ifelse("data_year" %in% model$fixef_vars, "Yes", "No"),
+      within_r2 = fixest::fitstat(model, "wr2")[[1]],
+      clustered_f = test$stat,
+      clustered_p = test$p
+    )
+  },
+  gof_map = list(
+    list("raw" = "nobs", "clean" = "Observations", "fmt" = 0),
+    list("raw" = "utility_clusters", "clean" = "Utility Clusters", "fmt" = 0),
+    list("raw" = "year_fe", "clean" = "Year Fixed Effects", "fmt" = 0),
+    list("raw" = "r.squared", "clean" = "R²", "fmt" = 3),
+    list("raw" = "adj.r.squared", "clean" = "Adjusted R²", "fmt" = 3),
+    list("raw" = "within_r2", "clean" = "Within R²", "fmt" = 3),
+    list("raw" = "clustered_f", "clean" = "F-statistic (clustered)", "fmt" = 3),
+    list("raw" = "clustered_p", "clean" = "Model p-value",
+         "fmt" = function(x) format.pval(x, digits = 3, eps = 0.001))
+  )
+) %>%
+  cols_align(
+    align = "center",
+    columns = -1
+  ) %>%
+  tab_source_note(
+    source_note = md(
+      "Local utility branch clustered standard errors in parentheses.
+      Customer density measures thousands of customers per square kilometer.
+      + p < 0.10; * p < 0.05; ** p < 0.01; *** p < 0.001."
+    )
+  ) %>%
+  tab_options(
+    table.width = pct(100),
+    table.font.size = px(13),
+    data_row.padding = px(3),
+    column_labels.hidden = FALSE,
+    column_labels.padding = px(5),
+    heading.padding = px(4),
+    heading.title.font.size = px(12),
+    heading.subtitle.font.size = px(12),
+    table_body.hlines.style = "none",
+    source_notes.font.size = px(10)
+  )
+```
+
+```{r}
+#| label: tbl-avg-pred-ownership-index
+#| tbl-cap: "TVR Enrollment and Grid Reliability"
+#| echo: false
+
+model_quad_ownership_table_fe
+```
+
+Table \ref{tbl-avg-pred-by-ownership} shows the average predicted SAIFI at 10-unit increments of the TVR enrollment index, holding critical peak, sales volume, and customer density at their observed values. The predicted SAIFI for IOUs remained fairly stable across TVR enrollment levels, unlike cooperatives and municipal utilities.
+
+Cooperatives reached their predicted minimum SAIFI of approximately 0.970 at a TVR index of approximately 66, representing a 41% reduction compared to utilities with a TVR index of 0. When the TVR enrollment index is between 0 and 50, a 10-unit increase in the index is associated with an average decrease of approximately 0.13 in predicted SAIFI. Beyond the minimum, predicted SAIFI gradually rebounds to 1.148 at a TVR index of 100, which still represents a 30% reduction compared to utilities with a TVR index of 0.
+
+Municipal utilities reached their predicted minimum SAIFI of approximately 0.471 at a TVR index of approximately 53, representing a 54% reduction compared to utilities with a TVR index of 0. When the TVR enrollment index is between 0 and 50, a 10-unit increase in the index is associated with an average decrease of approximately 0.11 in predicted SAIFI. Beyond the minimum, predicted SAIFI gradually rebounds to 0.894 at a TVR index of 100, representing a 13% reduction compared with utilities with a TVR index of 0.
+
+```{r}
+#| label: predict-by-ownership
+
+# Recreate the regression estimation sample
+ownership_data <- est_data %>%
+  drop_na(
+    saifi_without_med,
+    index,
+    crt_peak,
+    total_sales,
+    customer_density,
+    data_year
+  )
+
+ownership_groups <- sub(
+  ".*sample: ",
+  "",
+  names(model_quad_ownership_fe)
+)
+
+# Calculate average adjusted predictions by ownership
+avg_pred_by_ownership <- map_dfr(
+  seq_along(model_quad_ownership_fe),
+  function(i) {
+
+    model <- model_quad_ownership_fe[[i]]
+    ownership_group <- ownership_groups[i]
+
+    est_data <- ownership_data %>%
+      filter(ownership == ownership_group)
+
+    # Verify estimation sample size
+    stopifnot(nrow(est_data) == nobs(model))
+
+    map_dfr(seq(0, 100, by = 10), function(idx_val) {
+
+      nd <- est_data %>%
+        mutate(index = idx_val)
+
+      tibble(
+        ownership = ownership_group,
+        index = idx_val,
+        avg_pred_saifi = mean(
+          predict(model, newdata = nd),
+          na.rm = TRUE
+        )
+      )
+    })
+  }
+)
+
+# Format prediction table
+avg_pred_by_ownership_table <- avg_pred_by_ownership %>%
+  pivot_wider(
+    names_from = ownership,
+    values_from = avg_pred_saifi
+  ) %>%
+  arrange(index) %>%
+  select(index, all_of(ownership_groups)) %>%
+  gt() %>%
+  cols_label(
+    index = "TVR Enrollment Index",
+    `Investor Owned` = "Investor-Owned Utilities",
+    Cooperative = "Cooperatives",
+    Municipal = "Municipal Utilities"
+  ) %>%
+  tab_spanner(
+    label = "Average Predicted SAIFI",
+    columns = -index
+  ) %>%
+  fmt_number(
+    columns = -index,
+    decimals = 3
+  ) %>%
+  cols_align(
+    align = "center",
+    columns = everything()
+  ) %>%
+  tab_options(
+    table.width = pct(90),
+    table.font.size = px(12),
+    data_row.padding = px(2),
+    column_labels.padding = px(4),
+    heading.padding = px(4),
+    heading.title.font.size = px(16),
+    table_body.hlines.style = "none"
+  )
+
+```
+
+```{r}
+#| label: tbl-avg-pred-by-ownership
+#| tbl-cap: "Average Predicted SAIFI by TVR Enrollment and Utility Ownership"
+#| echo: false
+
+avg_pred_by_ownership_table
+```
+
+# Conclusion
+
+Pooled regression and secondary regressions for municipal utilities and cooperatives suggest that TVRs may be associated with lower SAIFI when MEDs are excluded. Although the regression cannot isolate why this relationship was not individually statistically significant for IOUs, differences in the financial and regulatory incentives of each ownership type may partially explain these findings. In addition to increased regulatory pressure to maintain reliability, IOUs are financially motivated to invest in other strategies to maintain grid reliability so they can recover the costs of and earn a return on these investments through customers’ utility bills.
+
+This means IOUs may be more likely to pursue multiple grid reliability strategies to maintain minimum reliability thresholds, which may obscure TVRs’ specific relationship with reliability. Increasing enrollment in TVRs may still put downward pressure on SAIFI and mitigate the need for these expensive reliability measures. This may allow IOUs to allocate resources more efficiently and direct the savings from avoided capital expenditures to customer savings or other programs that benefit the public good. Therefore, the lack of individually statistically significant TVR coefficients should not be interpreted as evidence that IOUs should not pursue TVRs.
+
+The results suggest that TVRs may help utilities improve grid reliability by complementing capital grid upgrades and traditional outage prevention mechanisms. Because utility loads are expected to increase in the future, investing solely in traditional utility reliability measures may be insufficient or extremely costly. Therefore, utilities, policymakers, and regulators may consider TVRs as an additional approach to support grid reliability. However, the nonlinear relationship identified in this study suggests that maximizing TVR enrollment may not necessarily maximize reliability benefits. Policymakers and regulators may benefit from considering how TVR program design and customer responsiveness, rather than enrollment alone, affect grid reliability.
+
+Nevertheless, the findings of this study should not be overinterpreted. It cannot conclusively establish a causal relationship between TVR adoption and grid reliability because it is based on observational data, and confounding factors may affect this relationship. In particular, the regression models do not account for differences in weather, infrastructure age, reliability expenditures, or other utility-specific reliability measures. Additionally, because observations with high TVR index values are relatively uncommon, predictions at higher enrollment levels should be interpreted cautiously. Additional research would help guide policy and regulatory decisions regarding TVRs. The combined list of utilities with TVRs and the GIS data identified in this study may help identify adjacent utilities with and without TVRs and may yield useful quasi-experimental findings. Additionally, future research on TVR design factors such as enrollment type and marketing may be helpful.
+
+# Appendix of Tables and Figures
+
+Table \ref{tbl-tvr_enroll} shows the proportion of customers enrolled in TVRs by customer type and year.
+
+```{r}
+#| label: prepare-tvr-enrollment-table
+#| include: false
+
+tvr_enroll_freq <- est_data %>%
+  group_by(data_year, ownership) %>%
+  summarise(
+    Residential = sum(customers_enrolled_residential, na.rm = TRUE) /
+      sum(residential_customers, na.rm = TRUE),
+
+    Commercial = sum(customers_enrolled_commercial, na.rm = TRUE) /
+      sum(commercial_customers, na.rm = TRUE),
+
+    Industrial = sum(customers_enrolled_industrial, na.rm = TRUE) /
+      sum(industrial_customers, na.rm = TRUE),
+
+    Transportation = sum(customers_enrolled_transportation, na.rm = TRUE) /
+      sum(transportation_customers, na.rm = TRUE),
+
+    .groups = "drop"
+  ) %>%
+  pivot_longer(
+    cols = c(Residential, Commercial, Industrial, Transportation),
+    names_to = "sector",
+    values_to = "enrollment"
+  ) %>%
+  pivot_wider(
+    names_from = ownership,
+    values_from = enrollment
+  ) %>%
+  group_by(data_year) %>%
+  mutate(
+    year = if_else(
+      row_number() == 1,
+      as.character(data_year),
+      ""
+    )
+  ) %>%
+  ungroup() %>%
+  select(
+    year,
+    sector,
+    `Investor Owned`,
+    Cooperative,
+    Municipal
+  )
+
+tvr_enroll_table <- tvr_enroll_freq %>%
+  gt::gt() %>%
+  gt::cols_label(
+    year = "Year",
+    sector = "Customer Sector",
+    `Investor Owned` = "Investor-Owned",
+    Cooperative = "Cooperative",
+    Municipal = "Municipal"
+  ) %>%
+  gt::fmt_percent(
+    columns = c(`Investor Owned`, Cooperative, Municipal),
+    decimals = 2
+  ) %>%
+  gt::sub_missing(missing_text = "—") %>%
+  gt::cols_align(
+    align = "center",
+    columns = everything()
+  ) %>%
+  gt::cols_align(
+    align = "left",
+    columns = sector
+  ) %>%
+  gt::tab_style(
+    style = gt::cell_text(weight = "bold"),
+    locations = gt::cells_body(columns = year)
+  ) %>%
+  gt::tab_options(
+    table.width = gt::pct(100),
+    table.font.size = "10pt",
+    data_row.padding = gt::px(0),
+    column_labels.padding = gt::px(2),
+    table_body.hlines.style = "none",
+    source_notes.font.size = "8pt",
+    latex.use_longtable = FALSE
+  ) %>%
+  gt::tab_source_note(
+    source_note = "— indicates an unavailable enrollment percentage."
+  )
+```
+
+```{=latex}
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{TVR Enrollment by Year and Utility Ownership}
+\label{tbl-tvr_enroll}
+\begin{adjustbox}{max totalsize={\textwidth}{0.90\textheight},center}
+\begin{minipage}{\textwidth}
+\singlespacing
+```
+
+```{r}
+#| label: display-tvr-enrollment-table
+#| echo: false
+#| results: asis
+
+tvr_enroll_table %>%
+  gt::as_latex() %>%
+  as.character() %>%
+  gsub("\\\\begin\\{table\\}(\\[[^]]*\\])?", "", .) %>%
+  gsub("\\\\end\\{table\\}", "", .) %>%
+  cat()
+```
+
+```{=latex}
+\end{minipage}
+\end{adjustbox}
+\end{table}
+\clearpage
+```
+
+@fig-index-hist shows a histogram of the TVR values for all data years.
+
+```{r}
+#| label: fig-index-hist
+#| fig-cap: "TVR Index Histogram"
+#| fig-align: center
+#| echo: false
+
+index_hist <- est_data %>%
+  ggplot(aes(x = index)) +
+  geom_histogram(
+    binwidth = 2.5,
+    color = "black",
+    fill = "grey"
+  ) +
+  labs(
+    x = "TVR Index",
+    y = "Count of Utility-State-Year Observations"
+  ) +
+  theme_classic()
+
+index_hist
+```
+
+@tbl-pooled-regression-no-fe shows the results of the pooled OLS regression without fixed effects.
+
+```{r}
+#| label: estimate-pooled-regression-no-fe
+#| include: false
+
+model_quad <- feols(
+  saifi_without_med ~ index + I(index^2) + crt_peak +
+    ownership + total_sales + customer_density,
+  data = est_data %>%
+    filter(ownership %in% c("Investor Owned", "Cooperative", "Municipal")) %>%
+    mutate(
+      ownership = relevel(factor(ownership), ref = "Investor Owned")
+    ),
+  vcov = ~ utility_state_id
+)
+```
+
+```{r}
+#| label: tbl-pooled-regression-no-fe
+#| tbl-cap: "Pooled OLS Regression Results without Fixed Effects"
+#| echo: false
+
+model_quad_table <- modelsummary(
+  list("Pooled OLS" = model_quad),
+  output = "gt",
+  fmt = 5,
+  estimate = "{estimate}{stars} ({std.error})",
+  statistic = NULL,
+  stars = TRUE,
+  coef_map = c(
+    "index" = "TVR Enrollment Index",
+    "I(I(index^2))" = "TVR Enrollment Index²",
+    "crt_peak" = "Critical Peak Pricing or Rebate",
+    "ownershipCooperative" = "Cooperative",
+    "ownershipMunicipal" = "Municipal",
+    "total_sales" = "Total Electricity Sales (TWh)",
+    "customer_density" = "Customer Density",
+    "(Intercept)" = "Intercept"
+  ),
+  gof_function = function(model) {
+    test <- fixest::wald(model, print = FALSE)
+
+    data.frame(
+      utility_clusters = fixest::fitstat(model, "g")[[1]],
+      year_fe = ifelse("data_year" %in% model$fixef_vars, "Yes", "No"),
+      clustered_f = test$stat,
+      clustered_p = test$p
+    )
+  },
+  gof_map = list(
+    list("raw" = "nobs", "clean" = "Observations", "fmt" = 0),
+    list("raw" = "utility_clusters", "clean" = "Utility-State Clusters", "fmt" = 0),
+    list("raw" = "year_fe", "clean" = "Year Fixed Effects", "fmt" = 0),
+    list("raw" = "r.squared", "clean" = "R²", "fmt" = 3),
+    list("raw" = "adj.r.squared", "clean" = "Adjusted R²", "fmt" = 3),
+    list("raw" = "clustered_f", "clean" = "F-statistic (clustered)", "fmt" = 3),
+    list("raw" = "clustered_p", "clean" = "Model p-value",
+         "fmt" = function(x) format.pval(x, digits = 3, eps = 0.001))
+  )
+) %>%
+  cols_align(
+    align = "left",
+    columns = everything()
+  ) %>%
+  tab_source_note(
+    source_note = md(
+      "Local utility branch clustered standard errors in parentheses.
+      Ownership reference category: Investor-Owned Utilities.
+      + p < 0.10; * p < 0.05; ** p < 0.01; *** p < 0.001."
+    )
+  ) %>%
+  tab_options(
+    table.width = pct(100),
+    table.font.size = "11pt",
+    data_row.padding = px(2),
+    column_labels.padding = px(3),
+    heading.padding = px(4),
+    heading.title.font.size = "11pt",
+    heading.subtitle.font.size = "11pt",
+    table_body.hlines.style = "none"
+  )
+
+model_quad_table
+```
+
+@tbl-ownership-regression-no-fe shows the results of the ownership-specific OLS regressions without fixed effects.
+
+```{r}
+#| label: estimate-ownership-regression-no-fe
+#| include: false
+
+model_quad_ownership <- feols(
+  saifi_without_med ~
+    index + I(index^2) +
+    crt_peak + total_sales + customer_density,
+  data = est_data %>%
+    filter(ownership %in% c("Investor Owned", "Cooperative", "Municipal")),
+  split = ~ ownership,
+  vcov = ~ utility_state_id
+)
+```
+
+```{r}
+#| label: tbl-ownership-regression-no-fe
+#| tbl-cap: "Pooled OLS Regression Results by Ownership Type without Fixed Effects"
+#| echo: false
+
+model_quad_ownership_table <- modelsummary(
+  model_quad_ownership,
+  output = "gt",
+  fmt = 5,
+  estimate = "{estimate}{stars} ({std.error})",
+  statistic = NULL,
+  stars = TRUE,
+  coef_map = c(
+    "index" = "TVR Enrollment Index",
+    "I(I(index^2))" = "TVR Enrollment Index²",
+    "crt_peak" = "Critical Peak Pricing or Rebate",
+    "total_sales" = "Total Electricity Sales (TWh)",
+    "customer_density" = "Customer Density",
+    "(Intercept)" = "Intercept"
+  ),
+  gof_function = function(model) {
+    test <- fixest::wald(model, print = FALSE)
+
+    data.frame(
+      utility_clusters = fixest::fitstat(model, "g")[[1]],
+      year_fe = ifelse("data_year" %in% model$fixef_vars, "Yes", "No"),
+      clustered_f = test$stat,
+      clustered_p = test$p
+    )
+  },
+  gof_map = list(
+    list("raw" = "nobs", "clean" = "Observations", "fmt" = 0),
+    list("raw" = "utility_clusters", "clean" = "Utility-State Clusters", "fmt" = 0),
+    list("raw" = "year_fe", "clean" = "Year Fixed Effects", "fmt" = 0),
+    list("raw" = "r.squared", "clean" = "R²", "fmt" = 3),
+    list("raw" = "adj.r.squared", "clean" = "Adjusted R²", "fmt" = 3),
+    list("raw" = "clustered_f", "clean" = "F-statistic (clustered)", "fmt" = 3),
+    list("raw" = "clustered_p", "clean" = "Model p-value",
+         "fmt" = function(x) format.pval(x, digits = 3, eps = 0.001))
+  )
+) %>%
+  cols_align(
+    align = "center",
+    columns = -1
+  ) %>%
+  tab_source_note(
+    source_note = md(
+      "Local utility branch clustered standard errors in parentheses.
+      + p < 0.10; * p < 0.05; ** p < 0.01; *** p < 0.001."
+    )
+  ) %>%
+  tab_options(
+    table.width = pct(100),
+    table.font.size = px(13),
+    data_row.padding = px(3),
+    column_labels.hidden = FALSE,
+    column_labels.padding = px(5),
+    heading.padding = px(4),
+    heading.title.font.size = px(12),
+    heading.subtitle.font.size = px(12),
+    table_body.hlines.style = "none",
+    source_notes.font.size = px(10)
+  )
+
+model_quad_ownership_table
+```
+
+\clearpage
+
+# Diagnostic Plots
+
+## Pooled Regression
+
+As shown in @fig-pooled-residuals, the residuals for the pooled regression are largely clustered around zero, although several outliers are present.
+
+```{r}
+#| label: fig-pooled-residuals
+#| fig-cap: "Residuals for the Pooled OLS Regression with Year Fixed Effects"
+#| fig-align: center
+#| echo: false
+
+resid_pooled <- resid(model_quad_fe)
+
+plot(
+  resid_pooled,
+  pch = 16,
+  col = scales::alpha("black", 0.5),
+  xlab = "Observation",
+  ylab = "Residuals"
+)
+
+abline(h = 0, col = "red")
+```
+
+## Regression by Ownership Type
+
+Similarly, as shown in @fig-ownership-residuals, the residuals for each ownership type are largely clustered around zero, with several outliers.
+
+```{r}
+#| label: fig-ownership-residuals
+#| fig-cap: "Regression Residuals by Utility Ownership Type with Year Fixed Effects"
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 3.5
+#| echo: false
+
+par(mfrow = c(1, 3))
+
+ownership_groups <- sub(
+  ".*sample: ",
+  "",
+  names(model_quad_ownership_fe)
+)
+
+for (i in seq_along(model_quad_ownership_fe)) {
+
+  plot(
+    resid(model_quad_ownership_fe[[i]]),
+    pch = 16,
+    col = scales::alpha("black", 0.5),
+    xlab = "Observation",
+    ylab = "Residuals",
+    main = ownership_groups[i]
+  )
+
+  abline(h = 0, col = "red")
+}
+
+par(mfrow = c(1, 1))
+```
+
+\clearpage
+
+# References
+
+::: {#refs}
+:::
